@@ -77,7 +77,10 @@
             </intent-filter>
         </activity>
 
-        <receiver android:name=".BootReceiver" android:enabled="true">
+        <!-- Vita: off, its boot work has nothing to do there (no key disabler or touchscreen
+             gestures; the contributors page extracts its database when opened), and it kept
+             this process started and cached from every boot -->
+        <receiver android:name=".BootReceiver" android:enabled="false">
             <intent-filter android:priority="2147483647">
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
@@ -209,8 +212,9 @@
         </activity-alias>
 
         <!-- Anonymous Statistics -->
+        <!-- Vita: off, as BootReceiver -->
         <receiver android:name=".lineagestats.ReportingServiceManager"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="false"
             android:label="ReportingServiceManager">
             <intent-filter>
@@ -225,7 +229,10 @@
             android:name=".lineagestats.ReportingService">
         </service>
 
+        <!-- Vita: off, as BootReceiver: a job ReportingService scheduled on an earlier boot
+             (persisted) still started this process at every boot -->
         <service android:name=".lineagestats.StatsUploadJobService"
+                 android:enabled="false"
                  android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <service android:name=".lineagestats.ReportingService"
